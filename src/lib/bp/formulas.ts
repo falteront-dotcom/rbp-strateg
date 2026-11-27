@@ -53,9 +53,9 @@ export const FORMULAS: FormulaDefinition[] = [
     formula: "W_raw = (ground + air + naval) × quality + nuke",
     formulaDisplay: "W = (танки+БМП×0.5+арт×0.3+РСЗО×0.4 + самолёты+вертолёты×0.4 + флот×0.5+ПЛ×3+авианосцы×15) × techLevel/5 + warheads/1000×30",
     variables: [
-      { symbol: "ground", name: "Ground forces composite", nameRu: "Сухопутная составная", unit: "count", range: "0-15000" },
-      { symbol: "air", name: "Air forces composite", nameRu: "Воздушная составная", unit: "count", range: "0-5000" },
-      { symbol: "naval", name: "Naval forces composite", nameRu: "Морская составная", unit: "count", range: "0-500" },
+      { symbol: "ground", name: "Ground forces composite", nameRu: "Сухопутная составная", unit: "ед.", range: "0-15000" },
+      { symbol: "air", name: "Air forces composite", nameRu: "Воздушная составная", unit: "ед.", range: "0-5000" },
+      { symbol: "naval", name: "Naval forces composite", nameRu: "Морская составная", unit: "ед.", range: "0-500" },
       { symbol: "quality", name: "Tech level factor", nameRu: "Фактор технологии", unit: "0-2", range: "techLevel/5" },
       { symbol: "nuke", name: "Nuclear bonus", nameRu: "Ядерный бонус", unit: "0-30" },
     ],
@@ -87,7 +87,7 @@ export const FORMULAS: FormulaDefinition[] = [
     variables: [
       { symbol: "ports", name: "Major ports", nameRu: "Порты", unit: "0-100" },
       { symbol: "airfields", name: "Airfields", nameRu: "Аэродромы", unit: "0-500" },
-      { symbol: "fuel", name: "Oil production", nameRu: "Нефтедобыча", unit: "K barrel/day" },
+      { symbol: "fuel", name: "Oil production", nameRu: "Нефтедобыча", unit: "тыс. барр./сут" },
       { symbol: "fleet", name: "Merchant fleet", nameRu: "Торговый флот", unit: "0-6000" },
     ],
     source: "US DoD Logistics Assessment; GFP methodology",

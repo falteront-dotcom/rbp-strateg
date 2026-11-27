@@ -12,12 +12,12 @@ interface MapDataLegendProps {
 }
 
 const METRIC_META: Record<AnalyticsLayerKey, { title: string; unit: string; low: string; high: string; colors: [string, string] }> = {
-  bp: { title: "Combat Potential", unit: "BP", low: "LOW", high: "CRITICAL", colors: ["#00c7ad", "#ff4b35"] },
-  budget: { title: "Military Budget", unit: "$B", low: "LOW", high: "HIGH", colors: ["#9b70d6", "#f4b6ff"] },
-  fleet: { title: "Naval Fleet", unit: "units", low: "SMALL", high: "LARGE", colors: ["#3a9edb", "#a9f0ff"] },
-  aviation: { title: "Air Force", unit: "aircraft", low: "SMALL", high: "LARGE", colors: ["#667eea", "#b8c5ff"] },
-  tanks: { title: "Armor Corps", unit: "vehicles", low: "SMALL", high: "LARGE", colors: ["#6eaa45", "#d6e875"] },
-  nukes: { title: "Nuclear Arsenal", unit: "warheads", low: "LOW", high: "HIGH", colors: ["#f0445e", "#ffbd4a"] },
+  bp: { title: "Боевой потенциал", unit: "БП", low: "НИЗКИЙ", high: "КРИТИЧЕСКИЙ", colors: ["#00c7ad", "#ff4b35"] },
+  budget: { title: "Оборонный бюджет", unit: "$ млрд", low: "НИЗКИЙ", high: "ВЫСОКИЙ", colors: ["#9b70d6", "#f4b6ff"] },
+  fleet: { title: "Военно-морской флот", unit: "единиц", low: "МАЛО", high: "МНОГО", colors: ["#3a9edb", "#a9f0ff"] },
+  aviation: { title: "Военная авиация", unit: "самолётов", low: "МАЛО", high: "МНОГО", colors: ["#667eea", "#b8c5ff"] },
+  tanks: { title: "Бронетехника", unit: "машин", low: "МАЛО", high: "МНОГО", colors: ["#6eaa45", "#d6e875"] },
+  nukes: { title: "Ядерный арсенал", unit: "боеголовок", low: "МАЛО", high: "МНОГО", colors: ["#f0445e", "#ffbd4a"] },
 };
 
 function compactNumber(value: number): string {
@@ -53,25 +53,25 @@ export function MapDataLegend({
           <span style={{ color: metric.colors[1] }}>{metric.high}</span>
         </div>
         <div className="mt-3 border-t border-white/10 pt-2">
-          <div className="mb-1 tracking-[0.16em] text-white/45 uppercase">Object layer</div>
+          <div className="mb-1 tracking-[0.16em] text-white/45 uppercase">Слой объектов</div>
           <div className="flex items-center gap-2 text-white/65">
             <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full border border-[#071018] bg-[#24b8c7] px-1 text-[9px] leading-none font-bold text-[#071018]">n</span>
-            <span>{objectsVisible ? `${visibleObjects} visible / ${totalObjects} loaded` : "hidden"}</span>
+            <span>{objectsVisible ? `${visibleObjects} видно / ${totalObjects} загружено` : "скрыто"}</span>
           </div>
           {objectsVisible && (
             <div className="mt-2 grid grid-cols-2 gap-x-2 gap-y-1 text-[10px] text-white/55">
-              <span><i className="mr-1 inline-block h-2 w-2 rounded-full bg-[#f5c85b]" />capital</span>
-              <span><i className="mr-1 inline-block h-2 w-2 rounded-full bg-[#e56b68]" />military base</span>
-              <span><i className="mr-1 inline-block h-2 w-2 rounded-full bg-[#dc6be5]" />naval base</span>
-              <span><i className="mr-1 inline-block h-2 w-2 rounded-full bg-[#7bb7ff]" />airfield</span>
-              <span><i className="mr-1 inline-block h-2 w-2 rounded-full bg-[#ff9a62]" />range</span>
-              <span><i className="mr-1 inline-block h-2 w-2 rounded-full bg-[#f5c85b]" />strategic site</span>
-              <span><i className="mr-1 inline-block h-2 w-2 rounded-full bg-[#5bd4c8]" />port</span>
-              <span><i className="mr-1 inline-block h-2 w-2 rounded-full bg-[#34b8cb]" />city</span>
+              <span><i className="mr-1 inline-block h-2 w-2 rounded-full bg-[#f5c85b]" />столица</span>
+              <span><i className="mr-1 inline-block h-2 w-2 rounded-full bg-[#e56b68]" />военная база</span>
+              <span><i className="mr-1 inline-block h-2 w-2 rounded-full bg-[#dc6be5]" />морская база</span>
+              <span><i className="mr-1 inline-block h-2 w-2 rounded-full bg-[#7bb7ff]" />аэродром</span>
+              <span><i className="mr-1 inline-block h-2 w-2 rounded-full bg-[#ff9a62]" />полигон</span>
+              <span><i className="mr-1 inline-block h-2 w-2 rounded-full bg-[#f5c85b]" />стратегический объект</span>
+              <span><i className="mr-1 inline-block h-2 w-2 rounded-full bg-[#5bd4c8]" />порт</span>
+              <span><i className="mr-1 inline-block h-2 w-2 rounded-full bg-[#34b8cb]" />город</span>
             </div>
           )}
           <div className="mt-2 text-[10px] leading-relaxed text-white/35">
-            Cluster numbers show documented objects in the area. Click a cluster to zoom in.
+            Число в кластере — количество задокументированных объектов. Нажмите на кластер, чтобы приблизить.
           </div>
         </div>
       </div>

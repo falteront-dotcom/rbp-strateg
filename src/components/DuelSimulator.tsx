@@ -167,7 +167,7 @@ export default function DuelSimulator({ isOpen, onClose, unitA, unitB, combatA, 
                                             <div className="text-3xl font-black text-white font-mono">{(result.winProbabilityA * 100).toFixed(1)}%</div>
                                             <div className="text-[10px] text-slate-500 uppercase">Шанс победы</div>
                                         </div>
-                                        <div className="px-4 text-slate-600 font-black text-xl italic">VS</div>
+                                        <div className="px-4 text-slate-600 font-black text-xl italic">ПРОТИВ</div>
                                         <div className="text-center flex-1">
                                             <div className="text-xs font-mono text-red-400 uppercase mb-1">{unitB.displayName}</div>
                                             <div className="text-3xl font-black text-white font-mono">{(result.winProbabilityB * 100).toFixed(1)}%</div>

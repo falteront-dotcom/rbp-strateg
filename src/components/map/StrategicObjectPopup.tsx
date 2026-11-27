@@ -13,14 +13,14 @@ interface StrategicObjectPopupProps {
 }
 
 const TYPE_LABELS: Record<StrategicObjectType, string> = {
-  capital: "Capital",
-  city: "City",
-  port: "Port",
-  airport: "Airport",
-  "military-base": "Military installation",
-  "naval-base": "Naval base",
-  "strategic-site": "Strategic site",
-  "military-range": "Military range",
+  capital: "Столица",
+  city: "Город",
+  port: "Порт",
+  airport: "Аэропорт",
+  "military-base": "Военный объект",
+  "naval-base": "Военно-морская база",
+  "strategic-site": "Стратегический объект",
+  "military-range": "Военный полигон",
 };
 
 const CONFIDENCE_COLORS = {
@@ -28,6 +28,12 @@ const CONFIDENCE_COLORS = {
   medium: "#f5c85b",
   low: "#e56b68",
 } as const;
+
+const CONFIDENCE_LABELS: Record<string, string> = {
+  high: "высокая",
+  medium: "средняя",
+  low: "низкая",
+};
 
 export function StrategicObjectPopup({ object, longitude, latitude, onCountryClick, onClose }: StrategicObjectPopupProps) {
   if (!object) return null;
@@ -53,28 +59,28 @@ export function StrategicObjectPopup({ object, longitude, latitude, onCountryCli
             <div className="mt-1 text-[9px] uppercase tracking-[0.14em] text-cyan-300/70">{TYPE_LABELS[object.type]}</div>
           </div>
           <span className="shrink-0 rounded border px-1.5 py-0.5 text-[10px] uppercase tracking-wider" style={{ borderColor: CONFIDENCE_COLORS[object.confidence], color: CONFIDENCE_COLORS[object.confidence] }}>
-            {object.confidence}
+            {CONFIDENCE_LABELS[object.confidence] ?? object.confidence}
           </span>
         </div>
         <div className="space-y-1.5 border-t border-white/10 pt-2 text-white/60">
-          {object.designation && <div><span className="text-white/35">REF </span>{object.designation}</div>}
-          {object.operator && <div><span className="text-white/35">OPERATOR </span>{object.operator}</div>}
-          <div><span className="text-white/35">COUNTRY </span>{object.isoCode}</div>
-          <div><span className="text-white/35">SOURCE </span>{object.source}</div>
-          <div><span className="text-white/35">SOURCE DATE </span>{object.sourceDate.slice(0, 10)}</div>
+          {object.designation && <div><span className="text-white/35">ОБОЗН. </span>{object.designation}</div>}
+          {object.operator && <div><span className="text-white/35">ОПЕРАТОР </span>{object.operator}</div>}
+          <div><span className="text-white/35">СТРАНА </span>{object.isoCode}</div>
+          <div><span className="text-white/35">ИСТОЧНИК </span>{object.source}</div>
+          <div><span className="text-white/35">ДАТА ИСТОЧНИКА </span>{object.sourceDate.slice(0, 10)}</div>
         </div>
         <div className="mt-2 border-t border-white/10 pt-2 text-[9px] leading-relaxed text-white/40">
-          Publicly documented open-source record. Missing records do not imply absence.
+          Запись из открытых источников. Отсутствие записи не означает отсутствие объекта.
         </div>
         <div className="mt-2 flex items-center justify-between gap-2">
           {canOpenCountry && (
             <button type="button" onClick={() => onCountryClick(object.isoCode)} className="text-[9px] uppercase tracking-wider text-cyan-300 hover:text-cyan-100">
-              Country details
+              Подробнее о стране
             </button>
           )}
           {object.sourceUrl && (
             <a href={object.sourceUrl} target="_blank" rel="noreferrer" className="ml-auto text-[9px] uppercase tracking-wider text-cyan-300 hover:text-cyan-100">
-              Open source ↗
+              Источник ↗
             </a>
           )}
         </div>

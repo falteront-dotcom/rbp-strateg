@@ -227,7 +227,7 @@ const ALLIANCES: Record<string, AllianceInfo> = {
   },
   AUKUS: {
     name: "AUKUS",
-    nameRu: "AUKUS",
+    nameRu: "АУКУС",
     flag: "🟢",
     benefits: ["Атомные подлодки", "Технологический обмен", "Кибер-РЭБ", "Гиперзвуковые системы"],
   },

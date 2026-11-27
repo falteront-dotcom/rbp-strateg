@@ -7,9 +7,9 @@ test('analyst creates and compares two scenario branches', async ({ page }) => {
   await page.getByRole('button', { name: /сценарная лаборатория/i }).click();
   await expect(page.getByRole('heading', { name: /сценарная лаборатория/i })).toBeVisible();
 
-  await page.getByRole('button', { name: /создать workspace/i }).click();
-  await page.getByLabel('Название workspace').fill('Baltic Study UI');
-  await page.getByRole('button', { name: /сохранить workspace/i }).click();
+  await page.getByRole('button', { name: /создать рабочую область/i }).click();
+  await page.getByLabel('Название рабочей области').fill('Baltic Study UI');
+  await page.getByRole('button', { name: /сохранить рабочую область/i }).click();
   await expect(page.getByTestId('workspace-name')).toHaveText('Baltic Study UI');
 
   await page.getByRole('button', { name: /добавить ветку/i }).click();

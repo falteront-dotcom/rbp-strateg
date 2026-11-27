@@ -126,7 +126,7 @@ const ALLIANCE_LABELS: Record<AllianceOption, string> = {
   CSTO: "ОДКБ",
   BRICS: "БРИКС",
   Neutral: "Нейтралитет",
-  AUKUS: "AUKUS",
+  AUKUS: "АУКУС",
 };
 
 // ─────────────────────────────────────────────────────────────────────────────

@@ -333,8 +333,8 @@ function TriadIndicator({
   air: boolean;
 }) {
   const legs = [
-    { active: land, icon: <Rocket size={15} />, label: "ICBM" },
-    { active: sea, icon: <Waves size={15} />, label: "SLBM" },
+    { active: land, icon: <Rocket size={15} />, label: "МБР" },
+    { active: sea, icon: <Waves size={15} />, label: "БРПЛ" },
     { active: air, icon: <Plane size={15} />, label: "Бомбардировщики" },
   ];
   return (
@@ -440,7 +440,7 @@ export function MilitaryHardwareTab({ country }: MilitaryHardwareTabProps) {
     const ratios = SUB_BREAKDOWN[side] ?? SUB_BREAKDOWN.default;
     const total = country.submarines;
     return [
-      { name: "SSBN", value: Math.round(total * ratios.ssbn), color: RED },
+      { name: "ПЛАРБ", value: Math.round(total * ratios.ssbn), color: RED },
       { name: "SSN", value: Math.round(total * ratios.ssn), color: CYAN },
       { name: "SSK", value: Math.round(total * ratios.ssk), color: GREEN },
     ];

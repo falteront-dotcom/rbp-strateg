@@ -2,6 +2,7 @@
 
 import { Flag } from "@/components/Flag";
 import { useDialog } from "@/lib/use-dialog";
+import { sideRu } from "@/lib/ui-labels";
 import React, { useState, useCallback, useEffect, useMemo } from "react";
 import {
   COMPARISON_BP_COMPONENTS,
@@ -309,7 +310,7 @@ export default function CountryComparison({
                           sideClass,
                         )}
                       >
-                        {side}
+                        {sideRu(side)}
                       </span>
                       {selectedIsoCodes.length > 2 && (
                         <button

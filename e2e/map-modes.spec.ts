@@ -33,9 +33,9 @@ test.describe('native strategic map modes', () => {
   test('explains object clusters and layer colors', async ({ page }) => {
     await page.goto('/');
     await page.waitForSelector('canvas');
-    await expect(page.getByText(/Cluster numbers show documented objects/i)).toBeVisible();
-    await expect(page.getByText('capital', { exact: true })).toBeVisible();
-    await expect(page.getByText('military base', { exact: true })).toBeVisible();
-    await expect(page.getByText('airfield', { exact: true })).toBeVisible();
+    await expect(page.getByText(/Число в кластере/i)).toBeVisible();
+    await expect(page.getByText('столица', { exact: true })).toBeVisible();
+    await expect(page.getByText('военная база', { exact: true })).toBeVisible();
+    await expect(page.getByText('аэродром', { exact: true })).toBeVisible();
   });
 });

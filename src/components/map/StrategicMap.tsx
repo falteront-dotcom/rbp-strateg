@@ -525,7 +525,7 @@ export function StrategicMap({
         onToggleChoropleth={handleToggleChoropleth}
       />
       <button type="button" aria-label="Переключить стратегические объекты" onClick={() => setShowStrategicObjects((visible) => !visible)} className="absolute right-4 top-4 z-20 rounded border border-cyan-400/20 bg-slate-950/70 px-3 py-2 font-mono text-[9px] uppercase tracking-widest text-cyan-300 backdrop-blur-sm">
-        Объекты {showStrategicObjects ? "ON" : "OFF"} · {visibleStrategicObjects.length}/{strategicObjects.length}
+        Объекты {showStrategicObjects ? "ВКЛ" : "ВЫКЛ"} · {visibleStrategicObjects.length}/{strategicObjects.length}
       </button>
       {showStrategicObjects && (
         <ObjectLayerControls objects={strategicObjects} selected={objectTypes} onToggle={handleToggleObjectType} />

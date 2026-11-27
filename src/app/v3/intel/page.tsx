@@ -85,7 +85,7 @@ export default function IntelPage() {
         setCategories(obj.categories ?? []);
         setError(null);
       })
-      .catch((e: Error) => setError(`Не удалось загрузить каталог I&W: ${e.message}`))
+      .catch((e: Error) => setError(`Не удалось загрузить каталог индикаторов: ${e.message}`))
       .finally(() => setLoading(false));
   }, []);
 

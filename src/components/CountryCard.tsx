@@ -181,7 +181,7 @@ export function CountryCard({ country, onClose, onCompare, embedded = false }: C
             <button
               onClick={handleClose}
               className="p-1.5 text-white/40 hover:text-tactical-primary transition-colors cursor-pointer"
-              aria-label="Close country card"
+              aria-label="Закрыть карточку страны"
             >
               <X size={16} />
             </button>
@@ -363,9 +363,9 @@ export function CountryCard({ country, onClose, onCompare, embedded = false }: C
                 const score = (hasWB ? 2 : 0) + (hasGFP ? 2 : 0) + (hasFAS ? 1 : 0);
                 return (
                   <>
-                    <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded border ${hasWB ? 'border-blue-400/30 bg-blue-400/10 text-blue-400' : 'border-white/5 bg-white/5 text-white/20'}`} title="World Bank API">WB</span>
-                    <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded border ${hasGFP ? 'border-emerald-400/30 bg-emerald-400/10 text-emerald-400' : 'border-white/5 bg-white/5 text-white/20'}`} title="Global Firepower">GFP</span>
-                    <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded border ${hasFAS ? 'border-red-400/30 bg-red-400/10 text-red-400' : 'border-white/5 bg-white/5 text-white/20'}`} title="FAS Nuclear Notebook">FAS</span>
+                    <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded border ${hasWB ? 'border-blue-400/30 bg-blue-400/10 text-blue-400' : 'border-white/5 bg-white/5 text-white/20'}`} title="API Всемирного банка">WB</span>
+                    <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded border ${hasGFP ? 'border-emerald-400/30 bg-emerald-400/10 text-emerald-400' : 'border-white/5 bg-white/5 text-white/20'}`} title="Индекс Global Firepower">GFP</span>
+                    <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded border ${hasFAS ? 'border-red-400/30 bg-red-400/10 text-red-400' : 'border-white/5 bg-white/5 text-white/20'}`} title="Ядерный блокнот FAS">FAS</span>
                     <span className="text-[10px] font-mono text-white/30 ml-1">
                       {'★'.repeat(score)}{'☆'.repeat(5 - score)}
                     </span>

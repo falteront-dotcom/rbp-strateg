@@ -139,7 +139,7 @@ export default function CustomUnitBuilder({ isOpen, onClose, onUnitAdded }: Cust
                             <div className="p-4 border-b border-white/5 flex items-center justify-between bg-white/5">
                                 <div className="flex min-w-0 items-center gap-2 text-tactical-primary">
                                     <BrainCircuit size={18} className="shrink-0" />
-                                    <h2 id="custom-unit-builder-title" className="font-black tracking-widest uppercase text-sm">Конструктор Юнитов (Real TTx)</h2>
+                                    <h2 id="custom-unit-builder-title" className="font-black tracking-widest uppercase text-sm">Конструктор юнитов (реальные ТТХ)</h2>
                                 </div>
                                 <div className="flex shrink-0 items-center gap-1">
                                     <button type="button" onClick={() => fileInputRef.current?.click()} aria-label="Импорт арсенала из JSON" className="grid h-8 w-8 shrink-0 place-items-center text-slate-400 hover:text-white hover:bg-white/10 rounded transition-colors" title="Импорт JSON">
@@ -215,22 +215,22 @@ export default function CustomUnitBuilder({ isOpen, onClose, onUnitAdded }: Cust
                                         >
                                             {category === 'aircraft' && (
                                                 <>
-                                                    <option value="Fighter">Истребитель (Fighter)</option>
-                                                    <option value="Bomber">Бомбардировщик (Bomber)</option>
-                                                    <option value="AWACS">ДРЛО (AWACS)</option>
-                                                    <option value="UAV">Беспилотник (UAV)</option>
-                                                    <option value="Support">Поддержка (Heli/Gunship)</option>
+                                                    <option value="Fighter">Истребитель</option>
+                                                    <option value="Bomber">Бомбардировщик</option>
+                                                    <option value="AWACS">ДРЛО</option>
+                                                    <option value="UAV">Беспилотник</option>
+                                                    <option value="Support">Поддержка (вертолёты)</option>
                                                 </>
                                             )}
                                             {category === 'air_defense' && (
-                                                <option value="SAM">ЗРК (SAM)</option>
+                                                <option value="SAM">ЗРК</option>
                                             )}
                                             {category === 'ground' && (
                                                 <>
-                                                    <option value="MBT">Основной Танк (MBT)</option>
-                                                    <option value="IFV">БМП/БТР (IFV/APC)</option>
-                                                    <option value="SPG">Артиллерия (SPG/MLRS)</option>
-                                                    <option value="Support">ПВО ближнего (SHORAD)</option>
+                                                    <option value="MBT">Основной танк</option>
+                                                    <option value="IFV">БМП/БТР</option>
+                                                    <option value="SPG">Артиллерия</option>
+                                                    <option value="Support">ПВО ближнего действия</option>
                                                 </>
                                             )}
                                         </select>
@@ -243,7 +243,7 @@ export default function CustomUnitBuilder({ isOpen, onClose, onUnitAdded }: Cust
                                 <div>
                                     <div className="flex items-center gap-2 mb-4">
                                         <Target size={14} className="text-tactical-accent" />
-                                        <h3 className="text-[10px] font-black tracking-[0.2em] text-slate-400 uppercase">Реальные ТТХ (Parametric Input)</h3>
+                                        <h3 className="text-[10px] font-black tracking-[0.2em] text-slate-400 uppercase">Реальные ТТХ</h3>
                                     </div>
 
                                     <div className="space-y-5">
@@ -287,7 +287,7 @@ export default function CustomUnitBuilder({ isOpen, onClose, onUnitAdded }: Cust
                                         <div>
                                             <div className="flex items-center gap-2 mb-4">
                                                 <Shield size={14} className="text-tactical-accent" />
-                                                <h3 className="text-[10px] font-black tracking-[0.2em] text-slate-400 uppercase">Дополнительные Модули (Loadout)</h3>
+                                                <h3 className="text-[10px] font-black tracking-[0.2em] text-slate-400 uppercase">Дополнительные модули</h3>
                                             </div>
                                             <div className="grid grid-cols-2 gap-3">
                                                 {stats.type === 'ground' && (
@@ -312,14 +312,14 @@ export default function CustomUnitBuilder({ isOpen, onClose, onUnitAdded }: Cust
                                                     <>
                                                         <ModuleCheckbox
                                                             id="stealth"
-                                                            label="Stealth Mode"
+                                                            label="Скрытный режим"
                                                             desc="Вн. отсеки: ЭПР -80%, Дальность ракет -20%"
                                                             active={modules.includes('stealth')}
                                                             onChange={(c) => setModules(prev => c ? [...prev, 'stealth'] : prev.filter(m => m !== 'stealth'))}
                                                         />
                                                         <ModuleCheckbox
                                                             id="beast"
-                                                            label="Beast Mode"
+                                                            label="Режим макс. подвески"
                                                             desc="Пилоны: ЭПР +400%, Дальность ракет +30%"
                                                             active={modules.includes('beast')}
                                                             onChange={(c) => setModules(prev => c ? [...prev, 'beast'] : prev.filter(m => m !== 'beast'))}

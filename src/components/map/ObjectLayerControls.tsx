@@ -9,22 +9,22 @@ interface ObjectLayerControlsProps {
 }
 
 const GROUPS: Array<{ type: StrategicObjectType; label: string; color: string }> = [
-  { type: "military-base", label: "Military bases", color: "#e56b68" },
-  { type: "naval-base", label: "Naval bases", color: "#dc6be5" },
-  { type: "military-range", label: "Ranges / danger areas", color: "#ff9a62" },
-  { type: "airport", label: "Military airfields", color: "#7bb7ff" },
-  { type: "strategic-site", label: "Strategic sites", color: "#f5c85b" },
-  { type: "port", label: "Ports", color: "#5bd4c8" },
-  { type: "capital", label: "Capitals", color: "#f5c85b" },
-  { type: "city", label: "Cities", color: "#34b8cb" },
+  { type: "military-base", label: "Военные базы", color: "#e56b68" },
+  { type: "naval-base", label: "Военно-морские базы", color: "#dc6be5" },
+  { type: "military-range", label: "Полигоны и опасные зоны", color: "#ff9a62" },
+  { type: "airport", label: "Военные аэродромы", color: "#7bb7ff" },
+  { type: "strategic-site", label: "Стратегические объекты", color: "#f5c85b" },
+  { type: "port", label: "Порты", color: "#5bd4c8" },
+  { type: "capital", label: "Столицы", color: "#f5c85b" },
+  { type: "city", label: "Города", color: "#34b8cb" },
 ];
 
 export function ObjectLayerControls({ objects, selected, onToggle }: ObjectLayerControlsProps) {
   return (
     <div className="absolute right-16 top-14 z-20 w-[230px] rounded-md border border-cyan-400/20 bg-[#0c1822]/95 p-3 font-mono text-[9px] shadow-xl backdrop-blur-sm">
       <div className="mb-2 flex items-center justify-between border-b border-white/10 pb-2">
-        <span className="tracking-[0.16em] text-cyan-200/80 uppercase">Object filters</span>
-        <span className="text-white/35">{objects.length} loaded</span>
+        <span className="tracking-[0.16em] text-cyan-200/80 uppercase">Фильтр объектов</span>
+        <span className="text-white/35">{objects.length} загружено</span>
       </div>
       <div className="space-y-1.5">
         {GROUPS.map((group) => {
@@ -43,7 +43,7 @@ export function ObjectLayerControls({ objects, selected, onToggle }: ObjectLayer
         })}
       </div>
       <div className="mt-3 border-t border-white/10 pt-2 text-[10px] leading-relaxed text-white/35">
-        Open-source locations from OSM and reviewed public references. Coverage is incomplete.
+        Координаты из открытых источников (OSM и проверенные публикации). Покрытие неполное.
       </div>
     </div>
   );

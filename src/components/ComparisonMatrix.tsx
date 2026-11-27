@@ -94,7 +94,7 @@ export default function ComparisonMatrix({ isOpen, onClose }: ComparisonMatrixPr
                     <StatRow label="Эквивалент Брони" valA={s.armorRHA} valB={cStats?.armorRHA} unit="RHA" icon={<Shield size={14} className="text-emerald-500" />} rightAlign={rightAlign} />
                     <StatRow label="Калибр" valA={s.gunCaliber} valB={cStats?.gunCaliber} unit="мм" icon={<Target size={14} className="text-red-500" />} rightAlign={rightAlign} />
                     <StatRow label="Пробитие" valA={s.penetration} valB={cStats?.penetration} unit="мм" icon={<Target size={14} className="text-orange-500" />} rightAlign={rightAlign} />
-                    <StatRow label="Сенсоры/СУО" valA={s.techLevel} valB={cStats?.techLevel} unit="LvL" icon={<Radio size={14} className="text-purple-500" />} rightAlign={rightAlign} />
+                    <StatRow label="Сенсоры/СУО" valA={s.techLevel} valB={cStats?.techLevel} unit="ур." icon={<Radio size={14} className="text-purple-500" />} rightAlign={rightAlign} />
                 </div>
             );
         }
@@ -107,7 +107,7 @@ export default function ComparisonMatrix({ isOpen, onClose }: ComparisonMatrixPr
                     <StatRow label="Макс. Скорость" valA={s.maxSpeedMach} valB={cStats?.maxSpeedMach} unit="Мах" icon={<Zap size={14} className="text-amber-500" />} rightAlign={rightAlign} />
                     <StatRow label="ЭПР (Стелс)" valA={s.rcs} valB={cStats?.rcs} unit="м²" icon={<Shield size={14} className="text-emerald-500" />} inverse rightAlign={rightAlign} />
                     <StatRow label="Дальн. Ракет" valA={s.missileRangeKm} valB={cStats?.missileRangeKm} unit="км" icon={<Target size={14} className="text-red-500" />} rightAlign={rightAlign} />
-                    <StatRow label="РЭБ/АФАР" valA={s.techLevel} valB={cStats?.techLevel} unit="LvL" icon={<Radio size={14} className="text-purple-500" />} rightAlign={rightAlign} />
+                    <StatRow label="РЭБ/АФАР" valA={s.techLevel} valB={cStats?.techLevel} unit="ур." icon={<Radio size={14} className="text-purple-500" />} rightAlign={rightAlign} />
                 </div>
             );
         }
@@ -120,7 +120,7 @@ export default function ComparisonMatrix({ isOpen, onClose }: ComparisonMatrixPr
                     <StatRow label="Скор. ЗУР" valA={s.missileSpeedMach} valB={cStats?.missileSpeedMach} unit="Мах" icon={<Zap size={14} className="text-amber-500" />} rightAlign={rightAlign} />
                     <StatRow label="Канальность" valA={s.targetChannels} valB={cStats?.targetChannels} unit="шт" icon={<Target size={14} className="text-cyan-500" />} rightAlign={rightAlign} />
                     <StatRow label="Развертывание" valA={s.deployTimeMin} valB={cStats?.deployTimeMin} unit="мин" icon={<Zap size={14} className="text-emerald-500" />} inverse rightAlign={rightAlign} />
-                    <StatRow label="Помехозащита" valA={s.techLevel} valB={cStats?.techLevel} unit="LvL" icon={<BrainCircuit size={14} className="text-purple-500" />} rightAlign={rightAlign} />
+                    <StatRow label="Помехозащита" valA={s.techLevel} valB={cStats?.techLevel} unit="ур." icon={<BrainCircuit size={14} className="text-purple-500" />} rightAlign={rightAlign} />
                 </div>
             );
         }
@@ -190,8 +190,8 @@ export default function ComparisonMatrix({ isOpen, onClose }: ComparisonMatrixPr
                                             )}
                                             {statsA.type === 'aircraft' && (
                                                 <>
-                                                    <ModuleCheckbox id="stealthA" label="Stealth" desc="ЭПР-80% Дальность-20%" active={modulesA.includes('stealth')} onChange={(c) => setModulesA(prev => c ? [...prev, 'stealth'] : prev.filter(m => m !== 'stealth'))} />
-                                                    <ModuleCheckbox id="beastA" label="Beast" desc="Валькирия ЭПР+400%" active={modulesA.includes('beast')} onChange={(c) => setModulesA(prev => c ? [...prev, 'beast'] : prev.filter(m => m !== 'beast'))} />
+                                                    <ModuleCheckbox id="stealthA" label="Скрытность" desc="ЭПР-80% Дальность-20%" active={modulesA.includes('stealth')} onChange={(c) => setModulesA(prev => c ? [...prev, 'stealth'] : prev.filter(m => m !== 'stealth'))} />
+                                                    <ModuleCheckbox id="beastA" label="Макс. подвеска" desc="Валькирия ЭПР+400%" active={modulesA.includes('beast')} onChange={(c) => setModulesA(prev => c ? [...prev, 'beast'] : prev.filter(m => m !== 'beast'))} />
                                                 </>
                                             )}
                                         </div>
@@ -227,7 +227,7 @@ export default function ComparisonMatrix({ isOpen, onClose }: ComparisonMatrixPr
                                 {/* VS Divider */}
                                 <div className="flex justify-center items-center h-full pt-10">
                                     <div className="w-12 h-12 rounded-full border border-tactical-accent/30 bg-tactical-accent/10 flex items-center justify-center font-black text-tactical-accent text-sm italic">
-                                        VS
+                                        ПРОТИВ
                                     </div>
                                 </div>
 
@@ -256,8 +256,8 @@ export default function ComparisonMatrix({ isOpen, onClose }: ComparisonMatrixPr
                                             )}
                                             {statsB.type === 'aircraft' && (
                                                 <>
-                                                    <ModuleCheckbox id="stealthB" label="Stealth" desc="ЭПР-80% Дальность-20%" active={modulesB.includes('stealth')} onChange={(c) => setModulesB(prev => c ? [...prev, 'stealth'] : prev.filter(m => m !== 'stealth'))} />
-                                                    <ModuleCheckbox id="beastB" label="Beast" desc="Валькирия ЭПР+400%" active={modulesB.includes('beast')} onChange={(c) => setModulesB(prev => c ? [...prev, 'beast'] : prev.filter(m => m !== 'beast'))} />
+                                                    <ModuleCheckbox id="stealthB" label="Скрытность" desc="ЭПР-80% Дальность-20%" active={modulesB.includes('stealth')} onChange={(c) => setModulesB(prev => c ? [...prev, 'stealth'] : prev.filter(m => m !== 'stealth'))} />
+                                                    <ModuleCheckbox id="beastB" label="Макс. подвеска" desc="Валькирия ЭПР+400%" active={modulesB.includes('beast')} onChange={(c) => setModulesB(prev => c ? [...prev, 'beast'] : prev.filter(m => m !== 'beast'))} />
                                                 </>
                                             )}
                                         </div>
@@ -363,9 +363,9 @@ export default function ComparisonMatrix({ isOpen, onClose }: ComparisonMatrixPr
                                             <Info size={14} className="text-tactical-primary relative" />
                                         </div>
                                         <div className="relative z-10 font-mono flex-1">
-                                            <strong className="text-white">ОБНОВЛЕННЫЙ ЭТАЛОН ОБС: ПЛАТФОРМЫ NEXT-GEN.</strong>
+                                            <strong className="text-white">ОБНОВЛЕННЫЙ ЭТАЛОН ОБС: ПЛАТФОРМЫ НОВОГО ПОКОЛЕНИЯ.</strong>
                                             <br />
-                                            Для нивелирования инфляции характеристик (stat inflation) алгоритм переведен на эталон 6-го поколения:
+                                            Для нивелирования инфляции характеристик (завышение характеристик) алгоритм переведен на эталон 6-го поколения:
                                             <span className="text-tactical-primary block mt-1">Танки: Орудие 130мм, Броня 900мм RHA, 25 л.с./т.</span>
                                             <span className="text-tactical-primary block">Авиация: Мах 2.2+, Тяга 1.3+, Ракеты 200+ км.</span>
                                             <span className="text-tactical-primary block">ПВО: Дальность радара 500+ км, Мах 8.</span>

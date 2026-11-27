@@ -210,7 +210,7 @@ export default function DigestPage() {
       <Section title="Самые неопределённые соседние пары">
         {d.pairs.length === 0 ? (
           <p className="text-slate-400">
-            Пары не определены: rank-stability не рассчитан.
+            Пары не определены: устойчивость ранга не рассчитана.
           </p>
         ) : (
           <>
@@ -237,7 +237,7 @@ export default function DigestPage() {
                   <span className="font-mono text-xs text-slate-400">
                     {fmt(p.upper.total)}
                   </span>
-                  <span className="text-slate-600">vs</span>
+                  <span className="text-slate-600">против</span>
                   <Link
                     href={`/v3/country/${p.lower.iso}`}
                     className="flex min-h-8 items-center gap-1.5 font-medium text-slate-100 hover:text-tactical-accent"
@@ -282,7 +282,7 @@ export default function DigestPage() {
       <Section title="Методология и ограничения">
         <ul className="list-disc space-y-1.5 pl-5">
           <li>
-            Веса — экспертные (elicitation), не калиброваны по исходам
+            Веса — экспертные (экспертная оценка), не калиброваны по исходам
             конфликтов; происхождение и процедура пересмотра:{" "}
             <code className="rounded bg-tactical-raised px-1">
               docs/weights-elicitation.md
@@ -294,8 +294,8 @@ export default function DigestPage() {
             итераций), веса тянутся из Dirichlet(κ=100) на каждой итерации.
           </li>
           <li>
-            Свежесть прод-данных ограничена коммитными сидами; живой pipeline
-            проверяется еженедельным smoke-тестом (pipeline-refresh.yml).
+            Свежесть прод-данных ограничена коммитными сидами; живой конвейер
+            проверяется еженедельным дымовым тестом (pipeline-refresh.yml).
           </li>
         </ul>
         <p>

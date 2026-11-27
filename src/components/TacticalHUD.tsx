@@ -10,6 +10,7 @@ import { ARSENAL, MODIFIERS, IconType } from '@/lib/unit-database';
 import { RBPEngine, ActiveUnit, FormationType } from '@/lib/rbp-engine';
 import { cn } from '@/lib/utils';
 import { TRANSLATIONS } from '@/lib/i18n';
+import { formationRu } from '@/lib/ui-labels';
 import HolographicMap from './HolographicMap';
 import CustomUnitBuilder from './CustomUnitBuilder';
 import ComparisonMatrix from './ComparisonMatrix';
@@ -501,7 +502,7 @@ export default function TacticalHUD() {
                                                 <button
                                                     key={label}
                                                     onClick={() => setSelectedFormation(f)}
-                                                    title={label}
+                                                    title={formationRu(label)}
                                                     className={cn(
                                                         'py-1.5 rounded text-[10px] font-black tracking-tight transition-all border flex flex-col items-center gap-0.5 cursor-pointer',
                                                         isActive
@@ -510,7 +511,7 @@ export default function TacticalHUD() {
                                                     )}
                                                 >
                                                     <span className="text-xs">{icons[label]}</span>
-                                                    <span>{label}</span>
+                                                    <span>{formationRu(label)}</span>
                                                 </button>
                                             );
                                         })}
@@ -610,7 +611,7 @@ export default function TacticalHUD() {
 
                                     <div className="flex items-center gap-2 mb-3 px-1">
                                         <Crosshair size={12} className="text-tactical-primary" />
-                                        <h3 className="text-[10px] font-black tracking-[0.2em] text-tactical-primary uppercase">Боевой Анализ (Intel)</h3>
+                                        <h3 className="text-[10px] font-black tracking-[0.2em] text-tactical-primary uppercase">Боевой анализ (разведка)</h3>
                                     </div>
 
                                     {(() => {
@@ -635,10 +636,10 @@ export default function TacticalHUD() {
                                         const penalty = basePotential - effectivePotential;
                                         const penaltyPercent = basePotential > 0 ? (penalty / basePotential) * 100 : 0;
 
-                                        let groupRole = "Смешанная группа (Mixed)";
-                                        if (isAirOnly) groupRole = roles.has('Bomber') ? "Ударная авиация (Strike)" : (roles.has('AWACS') ? "ДРЛО / Разведка (Recon)" : "Превосходство в воздухе (Air Superiority)");
-                                        if (isGroundOnly) groupRole = roles.has('MBT') ? "Тяжелый штурм (Heavy Assault)" : (roles.has('SPG') ? "Артиллерийская поддержка (Arty)" : "Механизированная пехота (Mech Inf)");
-                                        if (roles.has('SAM')) groupRole = "Противовоздушная Оборона (IADS)";
+                                        let groupRole = "Смешанная группа";
+                                        if (isAirOnly) groupRole = roles.has('Bomber') ? "Ударная авиация" : (roles.has('AWACS') ? "ДРЛО и разведка" : "Превосходство в воздухе");
+                                        if (isGroundOnly) groupRole = roles.has('MBT') ? "Тяжёлый штурм" : (roles.has('SPG') ? "Артиллерийская поддержка" : "Механизированная пехота");
+                                        if (roles.has('SAM')) groupRole = "Противовоздушная оборона";
 
                                         return (
                                             <div className="space-y-3 px-1">
@@ -650,7 +651,7 @@ export default function TacticalHUD() {
                                                 {/* SIMULATION-GRADE: Unit Status for primary selected unit */}
                                                 <div className="grid grid-cols-3 gap-2 bg-black/40 p-2 rounded border border-white/5">
                                                     <div className="flex flex-col items-center" data-testid="fuel-stat">
-                                                        <span className="text-[10px] text-slate-500 uppercase font-mono">Fuel</span>
+                                                        <span className="text-[10px] text-slate-500 uppercase font-mono">Топливо</span>
                                                         <div className="text-[10px] font-bold text-tactical-primary" data-testid="fuel-value">
                                                             {((primary.logistics.state.fuel.current / primary.logistics.state.fuel.capacity) * 100).toFixed(0)}%
                                                         </div>
@@ -659,7 +660,7 @@ export default function TacticalHUD() {
                                                         </div>
                                                     </div>
                                                     <div className="flex flex-col items-center" data-testid="wear-stat">
-                                                        <span className="text-[10px] text-slate-500 uppercase font-mono">Wear</span>
+                                                        <span className="text-[10px] text-slate-500 uppercase font-mono">Износ</span>
                                                         <div className="text-[10px] font-bold text-tactical-accent" data-testid="wear-value">
                                                             {primary.logistics.state.maintenance.wear.toFixed(1)}%
                                                         </div>
@@ -668,7 +669,7 @@ export default function TacticalHUD() {
                                                         </div>
                                                     </div>
                                                     <div className="flex flex-col items-center" data-testid="crew-stat">
-                                                        <span className="text-[10px] text-slate-500 uppercase font-mono">Crew</span>
+                                                        <span className="text-[10px] text-slate-500 uppercase font-mono">Экипаж</span>
                                                         <div className="text-[10px] font-bold text-slate-200" data-testid="crew-value">
                                                             {(primary.logistics.state.crew.fatigue * 100).toFixed(0)}%
                                                         </div>
@@ -903,7 +904,7 @@ export default function TacticalHUD() {
 
                         <div className="grid grid-cols-3 gap-2">
                             <SmallMetric label={t.simulation.scan} val="7.4 THz" />
-                            <SmallMetric label={t.simulation.sat} val="ENCRYPT" color="text-tactical-primary" />
+                            <SmallMetric label={t.simulation.sat} val="ШИФР" color="text-tactical-primary" />
                             <SmallMetric label={t.simulation.iff} val={t.simulation.on} color="text-green-500" />
                         </div>
                     </div>

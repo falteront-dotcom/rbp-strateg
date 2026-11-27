@@ -137,7 +137,7 @@ export default function SystemsPage() {
     () =>
       selected
         .map((id) => systems.find((s) => s.id === id)?.nameRu ?? id)
-        .join(" vs "),
+        .join(" против "),
     [selected, systems],
   );
 

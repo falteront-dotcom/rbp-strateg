@@ -52,7 +52,7 @@ export function CoalitionBuilder({ isOpen, onClose, countries: countriesProp }: 
   /** Selected ISO codes for custom coalition */
   const [selectedCodes, setSelectedCodes] = useState<ISOCode[]>([]);
   /** Custom coalition name */
-  const [customName, setCustomName] = useState<string>("Custom");
+  const [customName, setCustomName] = useState<string>("Своя коалиция");
   /** Search query */
   const [searchQuery, setSearchQuery] = useState<string>("");
   /** Predefined coalition results from API */
@@ -210,7 +210,7 @@ export function CoalitionBuilder({ isOpen, onClose, countries: countriesProp }: 
                 {selectedCodes.length > 0 && (
                   <div className="flex items-center gap-2 ml-2 pl-3 border-l border-white/10">
                     <span className="text-[10px] text-tactical-secondary/60 tracking-widest uppercase font-mono">
-                      Total BP
+                      Суммарный БП
                     </span>
                     <span
                       className="text-2xl font-black text-tactical-primary tabular-nums"
@@ -504,7 +504,7 @@ export function CoalitionBuilder({ isOpen, onClose, countries: countriesProp }: 
 
                         <div className="flex items-center justify-center">
                           <div className="w-10 h-10 rounded-full border border-tactical-accent/30 bg-tactical-accent/10 flex items-center justify-center font-black text-tactical-accent text-xs italic">
-                            VS
+                            ПРОТИВ
                           </div>
                         </div>
 

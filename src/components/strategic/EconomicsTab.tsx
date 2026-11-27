@@ -616,7 +616,7 @@ export function EconomicsTab({ country, allCountries }: EconomicsTabProps) {
             <div className="flex items-center gap-2">
               <DollarSign size={14} className="text-tactical-primary" />
               <span className="text-[10px] font-bold tracking-[.2em] uppercase text-slate-400">
-                Оборонный бюджет vs ВВП
+                Оборонный бюджет и ВВП
               </span>
             </div>
             <span className="text-[10px] font-mono text-slate-600">

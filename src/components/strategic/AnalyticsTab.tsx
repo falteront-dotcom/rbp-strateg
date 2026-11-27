@@ -1,6 +1,7 @@
 "use client";
 
 import { Flag } from "@/components/Flag";
+import { sideRu } from "@/lib/ui-labels";
 import { useMemo, useState } from "react";
 import {
   BarChart,
@@ -146,7 +147,7 @@ export function AnalyticsTab({ countries, selectedISO }: AnalyticsTabProps) {
                 <span className="w-5 text-right text-slate-500">{idx + 1}</span>
                 <span className="text-sm"><Flag iso={c.isoCode} /></span>
                 <span className="text-slate-300 truncate">{c.nameRu}</span>
-                <span className="text-[10px] text-slate-600">{c.side}</span>
+                <span className="text-[10px] text-slate-600">{sideRu(c.side)}</span>
               </div>
               <span className="font-bold" style={{ color: getBPTierColor(c[sortKey] as number) }}>
                 {(c[sortKey] as number).toFixed(1)}

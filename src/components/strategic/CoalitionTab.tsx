@@ -372,7 +372,7 @@ export function CoalitionTab({ country, allCountries }: CoalitionTabProps) {
                     {BP_LABELS_RU[comp]}
                   </span>
                   <span className="text-[10px] text-white/20 tabular-nums">
-                    avg {avgVal.toFixed(1)}
+                    сред. {avgVal.toFixed(1)}
                   </span>
                 </div>
               );
@@ -446,7 +446,7 @@ export function CoalitionTab({ country, allCountries }: CoalitionTabProps) {
               <option key={name} value={name}>{getLabel(name)}</option>
             ))}
           </select>
-          <span className="text-[10px] text-tactical-accent font-bold tracking-widest">VS</span>
+          <span className="text-[10px] text-tactical-accent font-bold tracking-widest">ПРОТИВ</span>
           <select
             value={radarCoalitionB}
             onChange={(e) => setRadarCoalitionB(e.target.value)}

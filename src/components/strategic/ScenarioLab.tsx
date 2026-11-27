@@ -7,6 +7,7 @@ import { DEFAULT_SCENARIO_PARAMS, type ScenarioParams } from "@/lib/what-if-engi
 import type { CountryCompareData } from "@/lib/comparison";
 import { useDialog } from "@/lib/use-dialog";
 import { WorkspacePanel } from "./WorkspacePanel";
+import { confidenceRu } from "@/lib/ui-labels";
 
 interface AnalysisResponse {
   metadata: { datasetVersion: string | null; formulaVersion: string; confidence: { level: string; score: number }; warnings: string[] };
@@ -61,7 +62,7 @@ export function ScenarioLab({ allCountries, selectedIso, onWorkspaceChange, onSe
 
   const createWorkspace = useCallback(async (name: string): Promise<void> => {
     const response = await fetch("/api/workspaces", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ name, selectedCountryIso: selectedIso ?? "USA" }) });
-    if (!response.ok) { setError("Не удалось создать workspace"); return; }
+    if (!response.ok) { setError("Не удалось создать рабочую область"); return; }
     const body = await response.json() as { workspace: Workspace };
     setWorkspace(body.workspace);
     setScenarios([]);
@@ -72,7 +73,7 @@ export function ScenarioLab({ allCountries, selectedIso, onWorkspaceChange, onSe
   const deleteWorkspace = useCallback(async (): Promise<void> => {
     if (!workspace) return;
     const response = await fetch(`/api/workspaces/${workspace.id}`, { method: "DELETE" });
-    if (!response.ok) { setError("Не удалось удалить workspace"); return; }
+    if (!response.ok) { setError("Не удалось удалить рабочую область"); return; }
     setWorkspace(null); setScenarios([]); setAnalyses({}); onWorkspaceChange(null);
   }, [onWorkspaceChange, workspace]);
 
@@ -126,7 +127,7 @@ export function ScenarioLab({ allCountries, selectedIso, onWorkspaceChange, onSe
     >
       <div className="mb-4 flex items-start justify-between">
         <div>
-          <div className="text-[9px] font-mono uppercase tracking-[0.2em] text-tactical-accent/70">RBP analytical complex</div>
+          <div className="text-[9px] font-mono uppercase tracking-[0.2em] text-tactical-accent/70">Аналитический комплекс РБП</div>
           <h2 id="scenario-lab-title" className="mt-1 text-lg font-mono font-bold text-tactical-accent">Сценарная лаборатория</h2>
           <div className="text-[10px] font-mono text-slate-500">База: {selectedName}</div>
         </div>
@@ -137,25 +138,25 @@ export function ScenarioLab({ allCountries, selectedIso, onWorkspaceChange, onSe
       {error && <div role="alert" className="mb-3 rounded border border-amber-400/20 bg-amber-400/5 p-2 text-[10px] text-amber-300">{error}</div>}
 
       {!workspace ? (
-        <div className="rounded border border-white/10 p-5 text-center text-xs text-slate-500">Создайте workspace, чтобы сравнить две стратегические ветви.</div>
+        <div className="rounded border border-white/10 p-5 text-center text-xs text-slate-500">Создайте рабочую область, чтобы сравнить две стратегические ветви.</div>
       ) : (
         <>
           <div className="mb-3 flex items-center justify-between">
             <div className="text-[10px] font-mono uppercase tracking-widest text-slate-500">Ветки сценария</div>
             <button type="button" onClick={() => void addBranch()} disabled={scenarios.length >= 2} className="rounded border border-tactical-primary/25 px-3 py-1.5 text-[10px] font-mono text-tactical-accent disabled:cursor-not-allowed disabled:opacity-40">Добавить ветку</button>
           </div>
-          {analyses[scenarios[0]?.id ?? ""] && <div className="mb-3 rounded border border-white/10 bg-slate-900/40 p-3" data-testid="scenario-base-card"><div className="text-[9px] font-mono uppercase tracking-widest text-slate-500">Base dataset</div><div className="mt-1 text-sm font-mono text-slate-200">BP {analyses[scenarios[0]?.id ?? ""].base.totalBP.toFixed(2)} · rank {analyses[scenarios[0]?.id ?? ""].base.rank}</div><div className="text-[9px] text-slate-500">Ветки сравниваются с этим базовым профилем.</div></div>}
+          {analyses[scenarios[0]?.id ?? ""] && <div className="mb-3 rounded border border-white/10 bg-slate-900/40 p-3" data-testid="scenario-base-card"><div className="text-[9px] font-mono uppercase tracking-widest text-slate-500">Базовый датасет</div><div className="mt-1 text-sm font-mono text-slate-200">BP {analyses[scenarios[0]?.id ?? ""].base.totalBP.toFixed(2)} · место {analyses[scenarios[0]?.id ?? ""].base.rank}</div><div className="text-[9px] text-slate-500">Ветки сравниваются с этим базовым профилем.</div></div>}
           <div className="grid gap-3 md:grid-cols-2">
             {scenarios.map((scenario) => {
               const analysis = analyses[scenario.id];
               return <article key={scenario.id} data-testid="scenario-branch-card" className="rounded border border-white/10 bg-slate-900/50 p-3">
                 <div className="mb-2 flex items-center justify-between"><h3 className="text-xs font-mono text-tactical-accent">{scenario.name}</h3><div className="flex items-center gap-2"><span className="text-[9px] text-slate-600">{scenario.id.slice(0, 6)}</span><button type="button" onClick={() => setEditingScenarioId(editingScenarioId === scenario.id ? null : scenario.id)} className="text-[9px] text-tactical-accent hover:text-tactical-accent">изменить</button><button type="button" aria-label={`Удалить ${scenario.name}`} onClick={() => void deleteBranch(scenario.id)} className="text-[9px] text-red-300 hover:text-red-100">удалить</button></div></div>
                 {editingScenarioId === scenario.id && <div className="mb-3 space-y-2 rounded border border-tactical-primary/15 bg-tactical-primary/5 p-2"><label className="block text-[9px] text-slate-400">Бюджет <input aria-label={`Бюджет ${scenario.name}`} type="number" min={-1} max={2} step={0.05} defaultValue={scenario.params.budgetChange} onChange={(event) => { const value = Number(event.target.value); void updateBranch(scenario.id, { params: { budgetChange: value } }); }} className="ml-2 w-20 rounded bg-slate-900 px-1 text-slate-200" /></label><label className="block text-[9px] text-slate-400"><input type="checkbox" defaultChecked={scenario.params.atWar} onChange={(event) => { void updateBranch(scenario.id, { params: { atWar: event.target.checked } }); }} className="mr-1" /> конфликт</label></div>}
-                {analysis ? <><div className="flex items-end justify-between border-b border-white/5 pb-2"><div><div className="text-[10px] uppercase text-slate-500">BP delta</div><div className={analysis.scenario.totalDelta >= 0 ? "text-lg text-emerald-300" : "text-lg text-red-300"}>{analysis.scenario.totalDelta.toFixed(2)}</div></div><div className="text-right text-[9px] text-slate-500">rank {analysis.base.rank} → {analysis.scenario.rank}<br />confidence {analysis.metadata.confidence.level}</div></div><div className="mt-2 space-y-1">{analysis.explanation.componentDeltas.map((delta) => <div key={delta.component} className="flex justify-between text-[9px] font-mono"><span className="text-slate-400">{delta.label}</span><span className={delta.delta >= 0 ? "text-emerald-300" : "text-red-300"}>{delta.delta >= 0 ? "+" : ""}{delta.delta.toFixed(2)}</span></div>)}</div><div className="mt-2 text-[9px] text-slate-500">{analysis.explanation.topPositiveDrivers.slice(0, 2).map((driver) => `+ ${driver.label}`).join(" · ") || "Нет положительных драйверов"}</div>{analysis.metadata.warnings.length > 0 && <div className="mt-1 text-[9px] text-amber-300">{analysis.metadata.warnings.join("; ")}</div>}</> : <div className="text-[10px] text-slate-600">Расчёт ветви…</div>}
+                {analysis ? <><div className="flex items-end justify-between border-b border-white/5 pb-2"><div><div className="text-[10px] uppercase text-slate-500">Δ БП</div><div className={analysis.scenario.totalDelta >= 0 ? "text-lg text-emerald-300" : "text-lg text-red-300"}>{analysis.scenario.totalDelta.toFixed(2)}</div></div><div className="text-right text-[9px] text-slate-500">место {analysis.base.rank} → {analysis.scenario.rank}<br />уверенность {confidenceRu(analysis.metadata.confidence.level)}</div></div><div className="mt-2 space-y-1">{analysis.explanation.componentDeltas.map((delta) => <div key={delta.component} className="flex justify-between text-[9px] font-mono"><span className="text-slate-400">{delta.label}</span><span className={delta.delta >= 0 ? "text-emerald-300" : "text-red-300"}>{delta.delta >= 0 ? "+" : ""}{delta.delta.toFixed(2)}</span></div>)}</div><div className="mt-2 text-[9px] text-slate-500">{analysis.explanation.topPositiveDrivers.slice(0, 2).map((driver) => `+ ${driver.label}`).join(" · ") || "Нет положительных драйверов"}</div>{analysis.metadata.warnings.length > 0 && <div className="mt-1 text-[9px] text-amber-300">{analysis.metadata.warnings.join("; ")}</div>}</> : <div className="text-[10px] text-slate-600">Расчёт ветви…</div>}
               </article>;
             })}
           </div>
-          {scenarios.length > 0 && <div data-testid="scenario-explanation" className="mt-4 rounded border border-tactical-primary/15 bg-tactical-primary/5 p-3 text-[10px] font-mono text-slate-400">Каждая ветвь пересчитывается на активной опубликованной версии dataset; формулы BP остаются общими.</div>}
+          {scenarios.length > 0 && <div data-testid="scenario-explanation" className="mt-4 rounded border border-tactical-primary/15 bg-tactical-primary/5 p-3 text-[10px] font-mono text-slate-400">Каждая ветвь пересчитывается на активной опубликованной версии датасета; формулы BP остаются общими.</div>}
         </>
       )}
     </div>

@@ -48,6 +48,7 @@ import {
 import { FacilitiesTab } from "@/components/strategic/FacilitiesTab";
 import { HistoryTab } from "@/components/strategic/HistoryTab";
 import { IndustryTab } from "@/components/strategic/IndustryTab";
+import { pluralRu, regionRu, sideRu, statusRu } from "@/lib/ui-labels";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Types
@@ -101,7 +102,7 @@ function StrategicDetailPanel({
             </span>
             <div className="min-w-0">
               <h2 className="truncate text-base font-semibold text-[#eef3f4]">{country.nameRu || country.name}</h2>
-              <p className="mt-0.5 font-mono text-[10px] text-[#7c9687]">{[country.side, country.region].filter((v, i, a) => v && a.indexOf(v) === i).join(" · ")}</p>
+              <p className="mt-0.5 font-mono text-[10px] text-[#7c9687]">{[sideRu(country.side), regionRu(country.region)].filter((v, i, a) => v && a.indexOf(v) === i).join(" · ")}</p>
             </div>
           </div>
           <div className="flex items-center gap-1">
@@ -553,7 +554,7 @@ export default function Home() {
               «LIVE»-пульс лгал бы о потоке, которого нет. Версия датасета —
               из /api/dataset/health (публикуется каждым успешным севом). */}
           <span data-testid="dataset-health-indicator" className={`min-w-0 truncate text-[10px] font-mono uppercase tracking-[0.15em] ${datasetHealth?.status === "OPERATIONAL" ? "text-emerald-400" : "text-amber-400"}`}>
-            ДАННЫЕ {datasetHealth?.status ?? "ПРОВЕРКА"}
+            ДАННЫЕ {statusRu(datasetHealth?.status ?? "ПРОВЕРКА")}
             {datasetHealth?.datasetVersion ? ` · ${datasetHealth.datasetVersion.replace("seed-", "сид от ")}` : ""}
           </span>
         </div>
@@ -697,7 +698,7 @@ export default function Home() {
                           {country.nameRu}
                         </div>
                         <div className="text-[10px] text-tactical-secondary/40 tracking-wider">
-                          {country.isoCode} · {country.region}
+                          {country.isoCode} · {regionRu(country.region)}
                         </div>
                       </div>
 
@@ -747,13 +748,13 @@ export default function Home() {
                     <span
                       className={`text-[10px] font-bold ${SIDE_COLORS[side]}`}
                     >
-                      {side}
+                      {sideRu(side)}
                     </span>
                     <span className="text-[10px] font-bold tabular-nums text-white/70">
                       {avgBP.toFixed(0)}
                     </span>
                     <span className="text-[10px] text-tactical-secondary/30">
-                      {sideCountries.length} стран
+                      {sideCountries.length} {pluralRu(sideCountries.length, "страна", "страны", "стран")}
                     </span>
                   </div>
                 );

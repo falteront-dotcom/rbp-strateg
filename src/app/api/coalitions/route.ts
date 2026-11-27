@@ -46,7 +46,7 @@ export async function POST(request: Request): Promise<NextResponse> {
       isoCodes?: string[];
     };
 
-    const name = body.name ?? "Custom";
+    const name = body.name ?? "Своя коалиция";
     const isoCodes = body.isoCodes ?? [];
 
     if (isoCodes.length === 0) {

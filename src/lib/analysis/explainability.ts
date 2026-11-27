@@ -12,8 +12,8 @@ export function buildConfidenceSummary(
   const score = Number(Math.max(0, 1 - healthPenalty - missingPenalty).toFixed(2));
   const level: ConfidenceSummary['level'] = score >= 0.8 ? 'high' : score >= 0.5 ? 'medium' : 'low';
   const warnings: string[] = [];
-  if (healthStatus !== 'OPERATIONAL') warnings.push(`Dataset status: ${healthStatus}`);
-  if (uniqueMissing.length > 0) warnings.push(`Missing fields: ${uniqueMissing.join(', ')}`);
+  if (healthStatus !== 'OPERATIONAL') warnings.push(`Статус датасета: ${healthStatus}`);
+  if (uniqueMissing.length > 0) warnings.push(`Отсутствуют поля: ${uniqueMissing.join(', ')}`);
   return { score, level, missingFieldCount: uniqueMissing.length, warnings };
 }
 

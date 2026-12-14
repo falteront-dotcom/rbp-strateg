@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState, useEffect, useCallback, useMemo } from "react";
 import {
   Radio,
@@ -545,6 +546,9 @@ export default function Home() {
               РБП Центр
             </span>
           </div>
+          <Link href="/atlas" className="inline-flex min-h-8 shrink-0 items-center rounded border border-tactical-line px-2 text-xs font-medium text-tactical-primary hover:bg-tactical-primary/10" aria-label="Гражданский атлас">
+            Атлас
+          </Link>
           <div className="h-5 w-px bg-white/10" />
           <span className="hidden xl:inline text-[10px] font-mono text-tactical-primary/60 tracking-widest uppercase">
             Стратегический Режим

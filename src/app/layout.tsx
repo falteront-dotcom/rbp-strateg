@@ -37,6 +37,7 @@ export default function RootLayout({
             подпись обязана быть видна. Вид — из токенов продукта: матовая панель
             и золотой акцент вместо дефолтного sky + rounded-full + shadow. */}
         <a
+          data-v3-nav
           href="/v3"
           className="fixed right-4 bottom-12 z-50 inline-flex min-h-8 items-center rounded-md border border-tactical-accent/40 bg-tactical-panel px-3.5 py-2 text-sm font-semibold text-tactical-accent transition-colors hover:border-tactical-accent/70 hover:bg-tactical-raised"
         >

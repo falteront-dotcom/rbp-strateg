@@ -185,7 +185,7 @@ export default function CivilianAtlas({ initial }: { initial: ReturnType<typeof 
         </div>
         <label className={styles.year}>
           <span>Год</span>
-          <select value={config.year ?? ""} onChange={(event) => {
+          <select aria-label="Год" value={config.year ?? ""} onChange={(event) => {
             setDataError("");
             setConfig((old) => ({ ...old, year: event.target.value ? Number(event.target.value) : null }));
           }}>
